@@ -1,298 +1,467 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Udit Pandey | Bright & Bold</title>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Udit Pandey</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
-    
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=Syne:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+
     <style>
-        body {
-            background-color: #FDFBF7;
-            color: #111;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            overflow-x: hidden;
-        }
-        h1, h2, h3, .heading-font {
-            font-family: 'Syne', sans-serif;
-        }
-        
-        /* Neo-Brutalist Button Hover */
-        .brutal-button {
-            box-shadow: 4px 4px 0px #000000;
-            border: 3px solid #000;
-            transition: all 0.2s ease;
-        }
-        .brutal-button:hover {
-            transform: translate(2px, 2px);
-            box-shadow: 0px 0px 0px #000000;
-        }
+      body {
+        background-color: #fdfbf7;
+        color: #111;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        overflow-x: hidden;
+      }
+      h1,
+      h2,
+      h3,
+      .heading-font {
+        font-family: "Syne", sans-serif;
+      }
 
-        /* Floating Animation */
-        .floating { animation: float 4s ease-in-out infinite; }
-        .floating-delayed { animation: float 5s ease-in-out infinite reverse; }
-        @keyframes float {
-            0% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-20px) rotate(5deg); }
-            100% { transform: translateY(0px) rotate(0deg); }
-        }
+      /* Neo-Brutalist Button Hover */
+      .brutal-button {
+        box-shadow: 4px 4px 0px #000000;
+        border: 3px solid #000;
+        transition: all 0.2s ease;
+      }
+      .brutal-button:hover {
+        transform: translate(2px, 2px);
+        box-shadow: 0px 0px 0px #000000;
+      }
 
-        /* 3D Flip Card CSS */
-        .card-container { perspective: 1000px; }
-        .card-flipper {
-            transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
-            transform-style: preserve-3d;
-            position: relative;
-            width: 100%;
-            height: 100%;
-            box-shadow: 8px 8px 0px #000000;
-            border-radius: 1.5rem;
+      /* Floating Animation */
+      .floating {
+        animation: float 4s ease-in-out infinite;
+      }
+      .floating-delayed {
+        animation: float 5s ease-in-out infinite reverse;
+      }
+      @keyframes float {
+        0% {
+          transform: translateY(0px) rotate(0deg);
         }
-        .card-container:hover .card-flipper {
-            transform: rotateY(180deg);
+        50% {
+          transform: translateY(-20px) rotate(5deg);
         }
-        .card-front, .card-back {
-            backface-visibility: hidden;
-            -webkit-backface-visibility: hidden;
-            position: absolute;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            border: 4px solid #000;
-            border-radius: 1.5rem;
+        100% {
+          transform: translateY(0px) rotate(0deg);
         }
-        .card-back {
-            transform: rotateY(180deg);
-            background-color: #111; /* Dark back for contrast */
-        }
+      }
+
+      /* 3D Flip Card CSS */
+      .card-container {
+        perspective: 1000px;
+      }
+      .card-flipper {
+        transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+        transform-style: preserve-3d;
+        position: relative;
+        width: 100%;
+        height: 100%;
+        box-shadow: 8px 8px 0px #000000;
+        border-radius: 1.5rem;
+      }
+      .card-container:hover .card-flipper {
+        transform: rotateY(180deg);
+      }
+      .card-front,
+      .card-back {
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border: 4px solid #000;
+        border-radius: 1.5rem;
+      }
+      .card-back {
+        transform: rotateY(180deg);
+        background-color: #111; /* Dark back for contrast */
+      }
     </style>
-</head>
-<body class="antialiased selection:bg-[#FFD700] selection:text-black">
+  </head>
+  <body class="antialiased selection:bg-[#FFD700] selection:text-black">
+    <nav
+      class="fixed top-0 w-full p-4 md:p-6 flex justify-between items-center bg-[#FDFBF7] border-b-4 border-black z-50"
+    >
+      <div class="font-bold text-2xl heading-font">UP.</div>
 
-    <nav class="fixed top-0 w-full p-4 md:p-6 flex justify-between items-center bg-[#FDFBF7] border-b-4 border-black z-50">
-        <div class="font-bold text-2xl heading-font">UP.</div>
-        
-        <div class="hidden md:flex gap-8 font-bold text-lg items-center">
-            <a href="#about" class="hover:text-[#2563EB] transition-colors">The Vibe</a>
-            <a href="#toolkit" class="hover:text-[#FF66C4] transition-colors">Toolkit</a>
-            <a href="#contact" class="hover:text-[#00E676] transition-colors">Contact</a>
-        </div>
+      <div class="hidden md:flex gap-8 font-bold text-lg items-center">
+        <a href="#about" class="hover:text-[#2563EB] transition-colors"
+          >The Vibe</a
+        >
+        <a href="#toolkit" class="hover:text-[#FF66C4] transition-colors"
+          >Toolkit</a
+        >
+        <a href="#contact" class="hover:text-[#00E676] transition-colors"
+          >Contact</a
+        >
+      </div>
 
-        <div class="flex gap-4 items-center">
-            <span class="hidden lg:inline-block font-bold bg-[#00E676] border-2 border-black px-3 py-1 rounded-full text-sm">
-                📍 Prayagraj, UP
-            </span>
-            <a href="#contact" class="brutal-button bg-[#FF66C4] px-5 py-2 font-bold rounded-full text-sm md:text-base">Hit me up!</a>
-        </div>
+      <div class="flex gap-4 items-center">
+        <span
+          class="hidden lg:inline-block font-bold bg-[#00E676] border-2 border-black px-3 py-1 rounded-full text-sm"
+        >
+          📍 Prayagraj, UP
+        </span>
+        <a
+          href="#contact"
+          class="brutal-button bg-[#FF66C4] px-5 py-2 font-bold rounded-full text-sm md:text-base"
+          >Hit me up!</a
+        >
+      </div>
     </nav>
 
-    <section id="hero" class="min-h-screen flex flex-col justify-center items-center px-6 text-center relative transition-colors duration-500 pt-20 bg-[#FDFBF7]">
-        
-        <div class="emoji-btn absolute top-32 left-10 md:left-20 text-5xl md:text-6xl floating cursor-pointer z-20 hover:scale-125 transition-transform bg-white rounded-full p-2 border-2 border-black shadow-md select-none">🎨</div>
-        <div class="emoji-btn absolute bottom-40 right-10 md:right-32 text-5xl md:text-6xl floating-delayed cursor-pointer z-20 hover:scale-125 transition-transform bg-white rounded-full p-2 border-2 border-black shadow-md select-none">📈</div>
-        <div class="emoji-btn absolute top-40 right-10 md:right-40 text-4xl md:text-5xl floating cursor-pointer z-20 hover:scale-125 transition-transform bg-white rounded-full p-2 border-2 border-black shadow-md select-none">✨</div>
-        <div class="emoji-btn absolute bottom-32 left-10 md:left-32 text-5xl md:text-6xl floating-delayed cursor-pointer z-20 hover:scale-125 transition-transform bg-white rounded-full p-2 border-2 border-black shadow-md select-none">🚀</div>
+    <section
+      id="hero"
+      class="min-h-screen flex flex-col justify-center items-center px-6 text-center relative transition-colors duration-500 pt-20 bg-[#FDFBF7]"
+    >
+      <div
+        class="emoji-btn absolute top-32 left-10 md:left-20 text-5xl md:text-6xl floating cursor-pointer z-20 hover:scale-125 transition-transform bg-white rounded-full p-2 border-2 border-black shadow-md select-none"
+      >
+        🎨
+      </div>
+      <div
+        class="emoji-btn absolute bottom-40 right-10 md:right-32 text-5xl md:text-6xl floating-delayed cursor-pointer z-20 hover:scale-125 transition-transform bg-white rounded-full p-2 border-2 border-black shadow-md select-none"
+      >
+        📈
+      </div>
+      <div
+        class="emoji-btn absolute top-40 right-10 md:right-40 text-4xl md:text-5xl floating cursor-pointer z-20 hover:scale-125 transition-transform bg-white rounded-full p-2 border-2 border-black shadow-md select-none"
+      >
+        ✨
+      </div>
+      <div
+        class="emoji-btn absolute bottom-32 left-10 md:left-32 text-5xl md:text-6xl floating-delayed cursor-pointer z-20 hover:scale-125 transition-transform bg-white rounded-full p-2 border-2 border-black shadow-md select-none"
+      >
+        🚀
+      </div>
 
-        <div class="max-w-5xl relative z-10 flex flex-col items-center">
-            <h1 id="hero-title" class="text-6xl md:text-[10rem] font-extrabold leading-none tracking-tighter mb-6 heading-font uppercase text-black transition-colors duration-500">
-                Udit <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-[#2563EB] to-[#FF66C4]" style="-webkit-text-stroke: 2px black;">Pandey</span>
-            </h1>
-            
-            <p class="text-xl md:text-3xl font-bold max-w-2xl leading-relaxed mb-10 bg-black text-white px-6 py-3 rounded-2xl transform -rotate-1">
-                B.Com Grad • Marketer • Strategist
-            </p>
-            
-            <p class="mt-4 text-sm font-bold opacity-80 animate-pulse bg-white border-2 border-black px-4 py-2 rounded-full">👆 Tap the floating emojis</p>
-        </div>
+      <div class="max-w-5xl relative z-10 flex flex-col items-center">
+        <h1
+          id="hero-title"
+          class="text-6xl md:text-[10rem] font-extrabold leading-none tracking-tighter mb-6 heading-font uppercase text-black transition-colors duration-500"
+        >
+          Udit <br /><span
+            class="text-transparent bg-clip-text bg-gradient-to-r from-[#2563EB] to-[#FF66C4]"
+            style="-webkit-text-stroke: 2px black"
+            >Pandey</span
+          >
+        </h1>
+
+        <p
+          class="text-xl md:text-3xl font-bold max-w-2xl leading-relaxed mb-10 bg-black text-white px-6 py-3 rounded-2xl transform -rotate-1"
+        >
+          B.Com Grad • Marketer • Strategist
+        </p>
+
+        <p
+          class="mt-4 text-sm font-bold opacity-80 animate-pulse bg-white border-2 border-black px-4 py-2 rounded-full"
+        >
+          👆 Tap the floating emojis
+        </p>
+      </div>
     </section>
 
-    <section id="about" class="py-24 px-6 md:px-20 bg-[#FFD700] border-t-4 border-b-4 border-black">
-        <div class="max-w-6xl mx-auto flex flex-col md:flex-row gap-12 items-center reveal-wrapper">
-            <div class="flex-1">
-                <h2 class="text-5xl md:text-7xl font-black heading-font mb-6">Not your average suit.</h2>
-                <p class="text-xl md:text-2xl font-semibold leading-relaxed">
-                    I combine the analytical logic of a <span class="bg-white px-2 border-2 border-black">B.Com degree</span> with the creative madness of <span class="bg-[#FF66C4] text-white px-2 border-2 border-black">Digital Strategy</span>. Whether it's ranking on Google or making Figma prototypes pop, I build things that actually work.
-                </p>
-            </div>
-            <div class="flex-1 w-full relative">
-                <div class="bg-white p-8 rounded-3xl transform rotate-2 border-4 border-black" style="box-shadow: 8px 8px 0px #000;">
-                    <h3 class="text-2xl font-bold mb-4 border-b-4 border-black pb-2">Currently vibing with:</h3>
-                    <ul class="text-lg font-bold space-y-3">
-                        <li>✅ Designing slick UIs</li>
-                        <li>✅ Scaling Inbound Sales</li>
-                        <li>✅ Hacking SEO algorithms</li>
-                    </ul>
-                </div>
-            </div>
+    <section
+      id="about"
+      class="py-24 px-6 md:px-20 bg-[#FFD700] border-t-4 border-b-4 border-black"
+    >
+      <div
+        class="max-w-6xl mx-auto flex flex-col md:flex-row gap-12 items-center reveal-wrapper"
+      >
+        <div class="flex-1">
+          <h2 class="text-5xl md:text-7xl font-black heading-font mb-6">
+            Not your average suit.
+          </h2>
+          <p class="text-xl md:text-2xl font-semibold leading-relaxed">
+            I combine the analytical logic of a
+            <span class="bg-white px-2 border-2 border-black"
+              >B.Com degree</span
+            >
+            with the creative madness of
+            <span class="bg-[#FF66C4] text-white px-2 border-2 border-black"
+              >Digital Strategy</span
+            >. Whether it's ranking on Google or making Figma prototypes pop, I
+            build things that actually work.
+          </p>
         </div>
+        <div class="flex-1 w-full relative">
+          <div
+            class="bg-white p-8 rounded-3xl transform rotate-2 border-4 border-black"
+            style="box-shadow: 8px 8px 0px #000"
+          >
+            <h3 class="text-2xl font-bold mb-4 border-b-4 border-black pb-2">
+              Currently vibing with:
+            </h3>
+            <ul class="text-lg font-bold space-y-3">
+              <li>✅ Designing slick UIs</li>
+              <li>✅ Scaling Inbound Sales</li>
+              <li>✅ Hacking SEO algorithms</li>
+            </ul>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section id="toolkit" class="py-32 px-6 md:px-20 max-w-7xl mx-auto bg-[#FDFBF7]">
-        <h2 class="text-5xl md:text-7xl font-black heading-font mb-16 text-center reveal-wrapper">The Toolkit 🧰</h2>
-        
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
-            
-            <div class="reveal-wrapper h-[380px]">
-                <div class="card-container w-full h-full cursor-pointer" data-text="I prototype ideas and create engaging visual assets that build trust and look incredibly sleek.">
-                    <div class="card-flipper">
-                        <div class="card-front bg-[#FF66C4] p-10 flex flex-col justify-between">
-                            <div>
-                                <div class="text-5xl mb-4">🎨</div>
-                                <h3 class="text-3xl font-black mb-2 heading-font text-white" style="-webkit-text-stroke: 1px black;">Visuals</h3>
-                                <p class="font-bold text-lg text-black leading-tight">Making things look impossibly good.</p>
-                            </div>
-                            <div class="flex gap-2 mt-4">
-                                <span class="bg-white px-3 py-1 font-bold border-2 border-black rounded-lg text-sm">Figma</span>
-                                <span class="bg-white px-3 py-1 font-bold border-2 border-black rounded-lg text-sm">Canva</span>
-                            </div>
-                        </div>
-                        <div class="card-back p-8 flex items-center justify-center">
-                            <p class="typewriter-text font-bold text-xl text-center leading-relaxed text-[#FF66C4]"></p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+    <section
+      id="toolkit"
+      class="py-32 px-6 md:px-20 max-w-7xl mx-auto bg-[#FDFBF7]"
+    >
+      <h2
+        class="text-5xl md:text-7xl font-black heading-font mb-16 text-center reveal-wrapper"
+      >
+        The Toolkit 🧰
+      </h2>
 
-            <div class="reveal-wrapper h-[380px]" style="transition-delay: 0.1s;">
-                <div class="card-container w-full h-full cursor-pointer" data-text="Traffic is vanity. I focus on algorithms and strategies that put your brand directly in front of the right audience.">
-                    <div class="card-flipper">
-                        <div class="card-front bg-[#00E676] p-10 flex flex-col justify-between">
-                            <div>
-                                <div class="text-5xl mb-4">📈</div>
-                                <h3 class="text-3xl font-black mb-2 heading-font text-white" style="-webkit-text-stroke: 1px black;">Growth</h3>
-                                <p class="font-bold text-lg text-black leading-tight">Getting eyeballs and converting clicks.</p>
-                            </div>
-                            <div class="flex gap-2 mt-4 flex-wrap">
-                                <span class="bg-white px-3 py-1 font-bold border-2 border-black rounded-lg text-sm">SEO</span>
-                                <span class="bg-white px-3 py-1 font-bold border-2 border-black rounded-lg text-sm">Marketing</span>
-                            </div>
-                        </div>
-                        <div class="card-back p-8 flex items-center justify-center">
-                            <p class="typewriter-text font-bold text-xl text-center leading-relaxed text-[#00E676]"></p>
-                        </div>
-                    </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+        <div class="reveal-wrapper h-[380px]">
+          <div
+            class="card-container w-full h-full cursor-pointer"
+            data-text="I prototype ideas and create engaging visual assets that build trust and look incredibly sleek."
+          >
+            <div class="card-flipper">
+              <div
+                class="card-front bg-[#FF66C4] p-10 flex flex-col justify-between"
+              >
+                <div>
+                  <div class="text-5xl mb-4">🎨</div>
+                  <h3
+                    class="text-3xl font-black mb-2 heading-font text-white"
+                    style="-webkit-text-stroke: 1px black"
+                  >
+                    Visuals
+                  </h3>
+                  <p class="font-bold text-lg text-black leading-tight">
+                    Making things look impossibly good.
+                  </p>
                 </div>
-            </div>
-
-            <div class="reveal-wrapper h-[380px]" style="transition-delay: 0.2s;">
-                <div class="card-container w-full h-full cursor-pointer" data-text="I build the funnels, manage customer relationships, and utilize data to turn chaos into actionable tactics.">
-                    <div class="card-flipper">
-                        <div class="card-front bg-[#2563EB] p-10 flex flex-col justify-between">
-                            <div>
-                                <div class="text-5xl mb-4">⚙️</div>
-                                <h3 class="text-3xl font-black mb-2 heading-font text-white" style="-webkit-text-stroke: 1px black;">Systems</h3>
-                                <p class="font-bold text-lg text-white leading-tight">Organizing chaos and managing leads.</p>
-                            </div>
-                            <div class="flex gap-2 mt-4 flex-wrap text-black">
-                                <span class="bg-white px-3 py-1 font-bold border-2 border-black rounded-lg text-sm">CRM</span>
-                                <span class="bg-white px-3 py-1 font-bold border-2 border-black rounded-lg text-sm">Sales</span>
-                            </div>
-                        </div>
-                        <div class="card-back p-8 flex items-center justify-center">
-                            <p class="typewriter-text font-bold text-xl text-center leading-relaxed text-[#2563EB]"></p>
-                        </div>
-                    </div>
+                <div class="flex gap-2 mt-4">
+                  <span
+                    class="bg-white px-3 py-1 font-bold border-2 border-black rounded-lg text-sm"
+                    >Figma</span
+                  >
+                  <span
+                    class="bg-white px-3 py-1 font-bold border-2 border-black rounded-lg text-sm"
+                    >Canva</span
+                  >
                 </div>
+              </div>
+              <div class="card-back p-8 flex items-center justify-center">
+                <p
+                  class="typewriter-text font-bold text-xl text-center leading-relaxed text-[#FF66C4]"
+                ></p>
+              </div>
             </div>
-
+          </div>
         </div>
+
+        <div class="reveal-wrapper h-[380px]" style="transition-delay: 0.1s">
+          <div
+            class="card-container w-full h-full cursor-pointer"
+            data-text="Traffic is vanity. I focus on algorithms and strategies that put your brand directly in front of the right audience."
+          >
+            <div class="card-flipper">
+              <div
+                class="card-front bg-[#00E676] p-10 flex flex-col justify-between"
+              >
+                <div>
+                  <div class="text-5xl mb-4">📈</div>
+                  <h3
+                    class="text-3xl font-black mb-2 heading-font text-white"
+                    style="-webkit-text-stroke: 1px black"
+                  >
+                    Growth
+                  </h3>
+                  <p class="font-bold text-lg text-black leading-tight">
+                    Getting eyeballs and converting clicks.
+                  </p>
+                </div>
+                <div class="flex gap-2 mt-4 flex-wrap">
+                  <span
+                    class="bg-white px-3 py-1 font-bold border-2 border-black rounded-lg text-sm"
+                    >SEO</span
+                  >
+                  <span
+                    class="bg-white px-3 py-1 font-bold border-2 border-black rounded-lg text-sm"
+                    >Marketing</span
+                  >
+                </div>
+              </div>
+              <div class="card-back p-8 flex items-center justify-center">
+                <p
+                  class="typewriter-text font-bold text-xl text-center leading-relaxed text-[#00E676]"
+                ></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal-wrapper h-[380px]" style="transition-delay: 0.2s">
+          <div
+            class="card-container w-full h-full cursor-pointer"
+            data-text="I build the funnels, manage customer relationships, and utilize data to turn chaos into actionable tactics."
+          >
+            <div class="card-flipper">
+              <div
+                class="card-front bg-[#2563EB] p-10 flex flex-col justify-between"
+              >
+                <div>
+                  <div class="text-5xl mb-4">⚙️</div>
+                  <h3
+                    class="text-3xl font-black mb-2 heading-font text-white"
+                    style="-webkit-text-stroke: 1px black"
+                  >
+                    Systems
+                  </h3>
+                  <p class="font-bold text-lg text-white leading-tight">
+                    Organizing chaos and managing leads.
+                  </p>
+                </div>
+                <div class="flex gap-2 mt-4 flex-wrap text-black">
+                  <span
+                    class="bg-white px-3 py-1 font-bold border-2 border-black rounded-lg text-sm"
+                    >CRM</span
+                  >
+                  <span
+                    class="bg-white px-3 py-1 font-bold border-2 border-black rounded-lg text-sm"
+                    >Sales</span
+                  >
+                </div>
+              </div>
+              <div class="card-back p-8 flex items-center justify-center">
+                <p
+                  class="typewriter-text font-bold text-xl text-center leading-relaxed text-[#2563EB]"
+                ></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section id="contact" class="py-24 px-6 md:px-20 text-center bg-[#2563EB] border-t-4 border-black text-white relative overflow-hidden">
-        <div class="max-w-4xl mx-auto relative z-10 reveal-wrapper">
-            <h2 class="text-5xl md:text-8xl font-black heading-font mb-12" style="-webkit-text-stroke: 2px black;">Let's Link Up.</h2>
-            
-            <div class="flex flex-col md:flex-row justify-center gap-6 text-black">
-                <a href="https://www.linkedin.com/in/udit-pandey-72713130b/" target="_blank" class="brutal-button bg-white flex items-center justify-center gap-3 px-8 py-4 rounded-xl text-xl font-bold w-full md:w-auto">
-                    <span>🔗</span> LinkedIn
-                </a>
-                <a href="mailto:uditpandey73@gmail.com" class="brutal-button bg-[#00E676] flex items-center justify-center gap-3 px-8 py-4 rounded-xl text-xl font-bold w-full md:w-auto">
-                    <span>📧</span> Email Me
-                </a>
-                <a href="tel:7523954399" class="brutal-button bg-[#FF66C4] flex items-center justify-center gap-3 px-8 py-4 rounded-xl text-xl font-bold w-full md:w-auto">
-                    <span>📞</span> 7523954399
-                </a>
-            </div>
+    <section
+      id="contact"
+      class="py-24 px-6 md:px-20 text-center bg-[#2563EB] border-t-4 border-black text-white relative overflow-hidden"
+    >
+      <div class="max-w-4xl mx-auto relative z-10 reveal-wrapper">
+        <h2
+          class="text-5xl md:text-8xl font-black heading-font mb-12"
+          style="-webkit-text-stroke: 2px black"
+        >
+          Let's Link Up.
+        </h2>
+
+        <div class="flex flex-col md:flex-row justify-center gap-6 text-black">
+          <a
+            href="https://www.linkedin.com/in/udit-pandey-72713130b/"
+            target="_blank"
+            class="brutal-button bg-white flex items-center justify-center gap-3 px-8 py-4 rounded-xl text-xl font-bold w-full md:w-auto"
+          >
+            <span>🔗</span> LinkedIn
+          </a>
+          <a
+            href="mailto:uditpandey73@gmail.com"
+            class="brutal-button bg-[#00E676] flex items-center justify-center gap-3 px-8 py-4 rounded-xl text-xl font-bold w-full md:w-auto"
+          >
+            <span>📧</span> Email Me
+          </a>
+          <a
+            href="tel:7523954399"
+            class="brutal-button bg-[#FF66C4] flex items-center justify-center gap-3 px-8 py-4 rounded-xl text-xl font-bold w-full md:w-auto"
+          >
+            <span>📞</span> 7523954399
+          </a>
         </div>
+      </div>
     </section>
 
     <script>
-        // --- 1. Interactive Emojis Background Color Logic ---
-        const heroSection = document.getElementById('hero');
-        const heroTitle = document.getElementById('hero-title');
-        const emojis = document.querySelectorAll('.emoji-btn');
-        const colors = ['#FF66C4', '#FFD700', '#00E676', '#111111', '#FDFBF7'];
-        let colorIndex = 0;
+      // --- 1. Interactive Emojis Background Color Logic ---
+      const heroSection = document.getElementById("hero");
+      const heroTitle = document.getElementById("hero-title");
+      const emojis = document.querySelectorAll(".emoji-btn");
+      const colors = ["#FF66C4", "#FFD700", "#00E676", "#111111", "#FDFBF7"];
+      let colorIndex = 0;
 
-        emojis.forEach(emoji => {
-            emoji.addEventListener('click', () => {
-                const newBg = colors[colorIndex];
-                heroSection.style.backgroundColor = newBg;
-                
-                // If background is black, make title text white. Otherwise black.
-                if (newBg === '#111111') {
-                    heroTitle.classList.replace('text-black', 'text-white');
-                } else {
-                    heroTitle.classList.replace('text-white', 'text-black');
-                }
+      emojis.forEach((emoji) => {
+        emoji.addEventListener("click", () => {
+          const newBg = colors[colorIndex];
+          heroSection.style.backgroundColor = newBg;
 
-                colorIndex = (colorIndex + 1) % colors.length;
-            });
+          // If background is black, make title text white. Otherwise black.
+          if (newBg === "#111111") {
+            heroTitle.classList.replace("text-black", "text-white");
+          } else {
+            heroTitle.classList.replace("text-white", "text-black");
+          }
+
+          colorIndex = (colorIndex + 1) % colors.length;
+        });
+      });
+
+      // --- 2. Typewriter Effect for Flip Cards ---
+      const cards = document.querySelectorAll(".card-container");
+
+      cards.forEach((card) => {
+        let timeoutId;
+        const target = card.querySelector(".typewriter-text");
+        const fullText = card.getAttribute("data-text");
+
+        card.addEventListener("mouseenter", () => {
+          // Clear any running timeouts immediately
+          clearTimeout(timeoutId);
+          target.textContent = "";
+          let i = 0;
+
+          // Wait 400ms for the card to flip before typing starts
+          timeoutId = setTimeout(function type() {
+            if (i < fullText.length) {
+              target.textContent += fullText.charAt(i);
+              i++;
+              timeoutId = setTimeout(type, 30); // typing speed
+            }
+          }, 400);
         });
 
-        // --- 2. Typewriter Effect for Flip Cards ---
-        const cards = document.querySelectorAll('.card-container');
-        
-        cards.forEach(card => {
-            let timeoutId;
-            const target = card.querySelector('.typewriter-text');
-            const fullText = card.getAttribute('data-text');
-
-            card.addEventListener('mouseenter', () => {
-                // Clear any running timeouts immediately
-                clearTimeout(timeoutId);
-                target.textContent = '';
-                let i = 0;
-
-                // Wait 400ms for the card to flip before typing starts
-                timeoutId = setTimeout(function type() {
-                    if (i < fullText.length) {
-                        target.textContent += fullText.charAt(i);
-                        i++;
-                        timeoutId = setTimeout(type, 30); // typing speed
-                    }
-                }, 400); 
-            });
-
-            card.addEventListener('mouseleave', () => {
-                // Stop typing and clear text immediately when mouse leaves
-                clearTimeout(timeoutId);
-                target.textContent = ''; 
-            });
+        card.addEventListener("mouseleave", () => {
+          // Stop typing and clear text immediately when mouse leaves
+          clearTimeout(timeoutId);
+          target.textContent = "";
         });
+      });
 
-        // --- 3. GSAP Scroll Animations ---
-        gsap.registerPlugin(ScrollTrigger);
-        
-        // We target the wrapper (.reveal-wrapper) so it doesn't conflict with CSS transforms inside
-        gsap.utils.toArray('.reveal-wrapper').forEach(element => {
-            gsap.fromTo(element, 
-                { opacity: 0, y: 60 },
-                {
-                    scrollTrigger: {
-                        trigger: element,
-                        start: "top 85%",
-                        toggleActions: "play none none reverse"
-                    },
-                    opacity: 1,
-                    y: 0,
-                    duration: 0.8,
-                    ease: "power3.out"
-                }
-            );
-        });
+      // --- 3. GSAP Scroll Animations ---
+      gsap.registerPlugin(ScrollTrigger);
+
+      // We target the wrapper (.reveal-wrapper) so it doesn't conflict with CSS transforms inside
+      gsap.utils.toArray(".reveal-wrapper").forEach((element) => {
+        gsap.fromTo(
+          element,
+          { opacity: 0, y: 60 },
+          {
+            scrollTrigger: {
+              trigger: element,
+              start: "top 85%",
+              toggleActions: "play none none reverse",
+            },
+            opacity: 1,
+            y: 0,
+            duration: 0.8,
+            ease: "power3.out",
+          }
+        );
+      });
     </script>
-</body>
+  </body>
 </html>
